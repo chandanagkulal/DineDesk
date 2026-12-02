@@ -1,97 +1,170 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# DineDesk – College Canteen Management Application
 
-# Getting Started
+DineDesk is a mobile-based College Canteen Management Application developed using React Native CLI and TypeScript. It digitizes the traditional canteen food ordering process by reducing waiting time, minimizing manual work and providing a convenient food ordering experience.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+The application supports both **Vegetarian and Non-Vegetarian** food items and provides separate functionalities for Students, Teachers, Canteen Staff and Admin.
 
-## Step 1: Start Metro
+## About the Project
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+DineDesk provides a centralized platform for managing college canteen activities. Students and teachers can browse menus, place food orders, make online payments and track their orders. Canteen staff can manage incoming orders and update preparation statuses, while administrators manage users, staff, menus, transactions and other canteen operations.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## User Roles
 
-```sh
-# Using npm
+- **Admin:** Manages users, staff, food menus, orders, transactions, feedback, loyalty rewards and canteen settings.
+- **Canteen Staff:** Views incoming orders, checks order details, manages food availability and updates order preparation status.
+- **Students:** Browse food items, place orders, make payments, track orders and earn loyalty points.
+- **Teachers:** Access the same food ordering facilities as students.
+
+## Key Features
+
+### User Features
+- User registration and login
+- Browse vegetarian and non-vegetarian food items
+- View food images, descriptions and prices
+- Filter food items by category
+- Add, update and remove cart items
+- Place food orders
+- Online payments through Razorpay
+- Order tracking with real-time status updates
+- Order history and transaction history
+- Wishlist and favourite food items
+- Loyalty points and rewards
+- Submit ratings and feedback
+
+### Staff Features
+- Staff login and dashboard
+- View incoming orders
+- View customer and order details
+- Check order token numbers
+- Update order status
+- Manage food availability
+
+### Admin Features
+- Admin dashboard
+- User management
+- Staff management
+- Food menu management
+- Order monitoring
+- Transaction management
+- Feedback management
+- Loyalty and rewards management
+- Canteen business settings
+
+## Order Processing
+
+Orders follow these statuses:
+
+1. **Pending** – Order received by the canteen.
+2. **Preparing** – Food preparation has started.
+3. **Ready** – Food is ready for pickup.
+4. **Completed** – Food has been collected.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Mobile Development | React Native CLI |
+| Programming Language | TypeScript |
+| Backend and Authentication | Supabase |
+| Database | PostgreSQL |
+| Payment Gateway | Razorpay |
+| Local Storage | AsyncStorage |
+| Navigation | React Navigation |
+
+## Database Modules
+
+The application uses Supabase PostgreSQL to manage:
+
+- Profiles
+- Menu_Items
+- Orders
+- Order_Items
+- Transactions
+- Loyalty_Rewards
+- Feedback
+- Wishlist
+- Business_Settings
+
+## Application Workflow
+
+1. Users register and log in.
+2. The application identifies their role and opens the appropriate dashboard.
+3. Students and teachers browse available food items.
+4. Users add items to their cart and proceed to checkout.
+5. Payments are processed through the available payment gateway.
+6. Orders are created with a unique token number.
+7. Staff receive incoming orders and update preparation statuses.
+8. Users track their orders until completion.
+9. Users can earn loyalty points and submit feedback.
+10. Admin monitors and manages overall canteen operations.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- React Native CLI development environment
+- Android Studio and Android SDK
+- Supabase account and project
+- Razorpay account for payment integration
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/chandanagkulal/DineDesk.git
+```
+
+### Navigate to the Project
+
+```bash
+cd DineDesk
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Configure Environment
+
+Configure your Supabase project credentials and Razorpay integration details using the configuration expected by the application.
+
+Do not commit secret keys, passwords or private credentials to GitHub.
+
+### Run the Application
+
+Start Metro:
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+Run on Android:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+Refer to the React Native setup documentation if you need to configure your development environment.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+## Future Enhancements
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+- Enhanced canteen analytics and reporting
+- Improved order notifications
+- Additional payment options
+- Enhanced user experience and performance
 
-```sh
-bundle install
-```
+## Project Information
 
-Then, and every time you update your native dependencies, run:
+**Project Name:** DineDesk
 
-```sh
-bundle exec pod install
-```
+**Project Type:** College Canteen Management Mobile Application
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+**Platform:** Android Mobile Application
 
-```sh
-# Using npm
-npm run ios
+**Repository:** [DineDesk on GitHub](https://github.com/chandanagkulal/DineDesk)
 
-# OR using Yarn
-yarn ios
-```
+---
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Developed as a mobile application project using React Native CLI, TypeScript and Supabase.
